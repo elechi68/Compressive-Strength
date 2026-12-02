@@ -1,0 +1,129 @@
+{
+  "project_title": "Concrete Strength Prediction and Mix Optimization",
+  "target_name": "Compressive Strength",
+  "raw_features": [
+    "Cement",
+    "Water",
+    "Sand",
+    "Granite",
+    "Curing Age"
+  ],
+  "engineered_features": [
+    "Cement",
+    "Water",
+    "Sand",
+    "Granite",
+    "Curing Age",
+    "WC_Ratio",
+    "Total_Aggregate",
+    "Fine_Coarse_Ratio",
+    "Total_Listed_Mass"
+  ],
+  "optimization_ages": [
+    7.0,
+    14.0,
+    21.0,
+    28.0
+  ],
+  "optimization_bounds": [
+    [
+      280.0,
+      435.0
+    ],
+    [
+      450.0,
+      1015.0
+    ],
+    [
+      810.0,
+      1559.0
+    ],
+    [
+      0.47766777901371893,
+      0.666974921630094
+    ]
+  ],
+  "feasibility_ranges": {
+    "aggregate_to_cement": [
+      3.119370460048426,
+      9.0
+    ],
+    "fine_coarse": [
+      0.39691782480267296,
+      0.9273289597000938
+    ],
+    "total_mass": [
+      1388.0700000000002,
+      3351.4800000000005
+    ],
+    "wc_ratio": [
+      0.4470021978021978,
+      0.6982141393442624
+    ]
+  },
+  "physical_defaults": {
+    "Cement": 340.0,
+    "Water": 198.0,
+    "Sand": 685.0,
+    "Granite": 1215.0,
+    "Curing Age": 21.0
+  },
+  "physical_ranges": {
+    "Cement": {
+      "min": 250.0,
+      "max": 495.0,
+      "q05": 280.0,
+      "q95": 435.0
+    },
+    "Water": {
+      "min": 129.1,
+      "max": 267.3,
+      "q05": 151.95,
+      "q95": 246.15
+    },
+    "Sand": {
+      "min": 320.0,
+      "max": 1270.0,
+      "q05": 450.0,
+      "q95": 1015.0
+    },
+    "Granite": {
+      "min": 405.0,
+      "max": 1780.0,
+      "q05": 810.0,
+      "q95": 1559.0
+    },
+    "Curing Age": {
+      "min": 7.0,
+      "max": 28.0,
+      "q05": 7.0,
+      "q95": 28.0
+    }
+  },
+  "random_state": 42,
+  "scikit_learn_version": "1.6.1",
+  "test_metrics": {
+    "ANN": {
+      "R2": 0.947411287252352,
+      "MAE": 1.3630287005132375,
+      "RMSE": 1.73949495451368,
+      "a20-index": 0.9927007299270073,
+      "MAPE (%)": 5.56444161755319
+    },
+    "SVR": {
+      "R2": 0.9238777993015758,
+      "MAE": 1.62125950610583,
+      "RMSE": 2.092823343559027,
+      "a20-index": 0.9781021897810219,
+      "MAPE (%)": 6.664305742664078
+    },
+    "XGBoost": {
+      "R2": 0.9205307084345639,
+      "MAE": 1.6055237342667406,
+      "RMSE": 2.1383390839475687,
+      "a20-index": 0.9635036496350365,
+      "MAPE (%)": 6.70530023470046
+    }
+  },
+  "strength_unit_note": "Predictions use the same unit as the Compressive Strength target used to train the models."
+}
